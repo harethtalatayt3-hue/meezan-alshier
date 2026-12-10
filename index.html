@@ -14,11 +14,29 @@
   <p class="verse">قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ</p>
 
   <p style="text-align:center"><a id="dl" class="dl" href="update.json">تنزيل التطبيق لأندرويد</a></p>
+
+  <div id="news" class="card" hidden>
+    <h2 id="news-title">ما الجديد</h2>
+    <ul id="news-list"></ul>
+  </div>
+
   <script>
     fetch("update.json?t=" + Date.now()).then(r => r.json()).then(u => {
       const a = document.getElementById("dl");
       a.href = u.apk;
       a.textContent = "تنزيل التطبيق لأندرويد — الإصدار " + u.versionName;
+
+      const notes = Array.isArray(u.notes) ? u.notes.filter(n => typeof n === "string" && n.trim()) : [];
+      if (notes.length) {
+        document.getElementById("news-title").textContent = "ما الجديد في الإصدار " + u.versionName;
+        const list = document.getElementById("news-list");
+        for (const n of notes) {
+          const li = document.createElement("li");
+          li.textContent = n;
+          list.appendChild(li);
+        }
+        document.getElementById("news").hidden = false;
+      }
     }).catch(() => {});
   </script>
 
